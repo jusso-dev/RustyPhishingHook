@@ -14,7 +14,7 @@ pub struct Artist {
 
 #[derive(Deserialize, Insertable, Debug)]
 #[serde(crate = "rocket::serde")]
-#[table_name = "artists"]
+#[diesel(table_name = artists)]
 pub struct NewArtist {
     pub name: String,
     pub description: String,
@@ -22,7 +22,7 @@ pub struct NewArtist {
 
 #[derive(Deserialize, AsChangeset, Debug)]
 #[serde(crate = "rocket::serde")]
-#[table_name = "artists"]
+#[diesel(table_name = artists)]
 pub struct UpdatedArtist {
     pub name: Option<String>,
     pub description: Option<String>,
